@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { background: #F3EEE8; scrollbar-width: thin; scrollbar-color: #9C7A52 #F3EEE8; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body { @apply bg-cream text-ink font-sans font-light antialiased; overflow-x: hidden; }
+::selection { background: #9C7A52; color: #F3EEE8; }
+img { -webkit-user-drag: none; }
+::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-track { background: #F3EEE8; } ::-webkit-scrollbar-thumb { background: #CDBBA4; }
+
+.label { @apply font-sans uppercase text-[11px] font-normal tracking-[0.28em]; }
+.pad { @apply px-5 sm:px-8 lg:px-14; }
+.section { @apply px-5 sm:px-8 lg:px-14 py-24 sm:py-32 lg:py-44; }
+.h2 { @apply font-serif font-normal leading-[1.02] text-[2rem] sm:text-5xl lg:text-[3.9rem] tracking-tight; }
+.h2 em, .em { font-style: italic; color: #9C7A52; }
+.hair { border-color: rgba(58,39,35,.15); }
+
+/* sharp rectangular button with fill sweep */
+.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: .9rem; min-height: 52px; padding: 0 2.2rem;
+  border: 1px solid currentColor; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; transition: color .5s cubic-bezier(.19,1,.22,1), border-color .5s; z-index: 0; }
+.btn::before { content: ''; position: absolute; inset: 0; background: #3A2723; transform: translateY(101%); transition: transform .6s cubic-bezier(.19,1,.22,1); z-index: -1; }
+.btn:hover { color: #F3EEE8; border-color: #3A2723; }
+.btn:hover::before { transform: translateY(0); }
+.btn-light::before { background: #F3EEE8; }
+.btn-light:hover { color: #2B1D1A; border-color: #F3EEE8; }
+
+.link-u { position: relative; }
+.link-u::after { content: ''; position: absolute; left: 0; bottom: -4px; height: 1px; width: 100%; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .6s cubic-bezier(.19,1,.22,1); }
+.link-u:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.grain { position: fixed; inset: -50%; z-index: 80; pointer-events: none; opacity: .045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite; }
+@keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+
+/* initial hidden states — opacity / clip-path only (transforms are set by GSAP) */
+[data-split] .wi, [data-reveal], .pre-hide { opacity: 0; }
+[data-img] { clip-path: inset(0 0 100% 0); }
+.hide-scroll { scrollbar-width: none; } .hide-scroll::-webkit-scrollbar { display: none; }
+
+.ticker { display: flex; width: max-content; animation: ticker 70s linear infinite; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-split] .wi, [data-reveal], .pre-hide { opacity: 1 !important; transform: none !important; }
+  [data-img] { clip-path: none !important; } [data-img] img { transform: none !important; }
+  .grain, .ticker { animation: none; }
+}
+@media (hover: hover) and (pointer: fine) { body, a, button { cursor: none; } }

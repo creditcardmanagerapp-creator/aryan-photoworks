@@ -1,0 +1,7 @@
+[build]
+  command = "python3 -m pip install -q -r requirements.txt && python3 scripts/sync-drive.py && npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+  PYTHON_VERSION = "3.11"

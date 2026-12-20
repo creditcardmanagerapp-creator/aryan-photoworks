@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.netlify
+.DS_Store
+*.zip
+tsconfig.tsbuildinfo
+scripts/.drive-cache
+scripts/.focus
+public/images/drive
+__pycache__
