@@ -1,9 +1,10 @@
 name: Rebuild site from Google Drive
 
-# Runs every day, and any time you press "Run workflow" on the Actions tab.
+# Runs twice a day (8 AM and 8 PM India time), and any time you press "Run workflow" on the Actions tab.
 on:
   schedule:
-    - cron: '30 2 * * *'   # 08:00 India time
+    - cron: '30 2 * * *'   # 08:00 India time (morning)
+    - cron: '30 14 * * *'  # 20:00 India time (evening)
   workflow_dispatch:
 
 concurrency:
