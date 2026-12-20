@@ -8,10 +8,9 @@ export default function About() {
         <div>
           <div className="relative max-w-[230px] sm:max-w-[260px] mx-auto lg:mx-0">
             <div className="relative aspect-[4/5] overflow-hidden bg-cream" data-img>
-              {/* Sample portrait: replace public/images/about-me.jpg with your own photo (same file name). */}
-              <img data-pimg src={driveData.about?.src ?? '/images/about-me.jpg'} alt="Portrait of the photographer (sample photo)" loading="lazy" className="absolute left-0 -top-[8%] w-full h-[116%] object-cover" style={{ objectPosition: '50% 30%' }} />
+              {/* Portrait comes from the Drive folder 1 Fixed Images / About; public/images/about-me.jpg is only the fallback. */}
+              <img data-pimg src={driveData.about?.src ?? '/images/about-me.jpg'} alt="Portrait of the photographer" loading="lazy" className="absolute left-0 -top-[8%] w-full h-[116%] object-cover" style={{ objectPosition: '50% 30%' }} />
             </div>
-            <div aria-hidden className="pointer-events-none absolute inset-3 sm:inset-5 border border-cream/60" />
           </div>
           <p className="label !text-[10px] text-ink/55 mt-5 flex items-center gap-3"><span className="h-px w-6 bg-gold/60" />The photographer</p>
         </div>
