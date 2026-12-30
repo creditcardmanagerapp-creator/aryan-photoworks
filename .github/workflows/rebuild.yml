@@ -1,6 +1,8 @@
 name: Rebuild site from Google Drive
 
 # Runs twice a day (8 AM and 8 PM India time), and any time you press "Run workflow" on the Actions tab.
+# It only publishes when the photos or the site's code have changed: every Netlify deploy costs 15 credits
+# and the free plan has 300 a month, so publishing twice a day regardless would run out in 10 days.
 on:
   schedule:
     - cron: '30 2 * * *'   # 08:00 India time (morning)
@@ -36,9 +38,25 @@ jobs:
         run: python scripts/sync-drive.py
         env:
           CI: 'true'
+      - name: Compare with the live site
+        id: check
+        run: |
+          id=$( { git ls-files -s -- . ':!.github' ':!README.md'; cat src/data/drive.json; } | sha256sum | cut -d' ' -f1 )
+          live=$(curl -fsSL --max-time 30 --retry 2 https://aryanphotoworks.com/content-id.txt || true)
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          if [ "$id" = "$live" ]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Nothing has changed since the last deploy, so there is nothing to publish." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Build
-        run: npm run build
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          npm run build
+          echo "${{ steps.check.outputs.id }}" > out/content-id.txt
       - name: Deploy to Netlify
+        if: steps.check.outputs.changed == 'true'
         run: npx --yes netlify-cli deploy --prod --dir out --no-build
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
